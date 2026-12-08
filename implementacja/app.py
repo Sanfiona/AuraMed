@@ -146,6 +146,7 @@ except Exception as e:
 st.sidebar.title("AuraMed")
 st.sidebar.caption("System Rekomendacji Terapii")
 st.sidebar.divider()
+st.sidebar.caption("Autor: **Milena Pasterczyk, Numer indeksu:131485**")
 
 zakładka = st.sidebar.radio(
     "Nawigacja",
@@ -307,6 +308,11 @@ if zakładka == "Diagnostyka":
         # Plan leczenia
         st.divider()
         st.subheader(f"Plan leczenia dla: {top_disease}")
+        st.caption(
+            "Uwaga: Algorytm uczenia maszynowego przewiduje wyłącznie jednostkę chorobową. "
+            "Prezentowane poniżej leki, dieta oraz zalecenia są przypisane bezpośrednio do rozpoznanej choroby "
+            "w bazie danych (na podstawie zbioru źródłowego) i nie są indywidualnie dobierane przez model."
+        )
 
         leki, diety, zalecenia, opis = get_recommendations(top_disease)
 

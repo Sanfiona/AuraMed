@@ -37,3 +37,10 @@ for choroba in choroby:
     
     print(f"\nOczekiwana diagnoza: {choroba}")
     print(f"Liczba objawów: {len(objawy_obecne)}")
+
+df = pd.read_csv('dane/Training.csv')
+df.columns = [c.strip().replace(' ', '_').lower() for c in df.columns]
+for ch in df['prognosis'].str.strip().unique():
+    if 'peptic' in ch.lower() or 'vertigo' in ch.lower():
+        sub = df[df['prognosis'].str.strip() == ch].drop(columns='prognosis')
+        print(ch, sorted(sub.columns[sub.sum() > 0]))
