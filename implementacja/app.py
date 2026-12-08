@@ -146,7 +146,9 @@ except Exception as e:
 st.sidebar.title("AuraMed")
 st.sidebar.caption("System Rekomendacji Terapii")
 st.sidebar.divider()
-st.sidebar.caption("Autor: **Milena Pasterczyk, Numer indeksu:131485**")
+st.sidebar.caption("Autor: **Milena Pasterczyk**")
+st.sidebar.caption("Numer indeksu:**131485**")
+
 
 zakładka = st.sidebar.radio(
     "Nawigacja",
