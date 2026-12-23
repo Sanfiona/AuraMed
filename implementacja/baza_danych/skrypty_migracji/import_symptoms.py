@@ -18,7 +18,7 @@ csv_path = os.path.abspath(os.path.join(current_dir, '..', '..', 'dane', 'Sympto
 df_severity = pd.read_csv(csv_path)
 
 
-# --- KROK 1: TABELA OBJAWY (Tworzymy ją na nowo z wagami) ---
+# TABELA OBJAWY (Tworzymy ją na nowo z wagami) 
 df_severity['Symptom'] = df_severity['Symptom'].str.strip().str.replace(' ', '_')
 objawy_df = df_severity.rename(columns={'Symptom': 'nazwa_objawu', 'weight': 'waga'})
 
@@ -34,10 +34,10 @@ objawy_df['id'] = objawy_df.index + 1
 # Wysyłamy słownik objawów do bazy
 objawy_df.to_sql('objawy', engine, if_exists='append', index=False)
 
-# --- KROK 2: POBIERANIE ISTNIEJĄCYCH CHORÓB ---
+# POBIERANIE ISTNIEJĄCYCH CHORÓB 
 diseases_db = pd.read_sql('SELECT id, nazwa_choroby FROM choroby', engine)
 
-# --- KROK 3: OBLICZANIE CZĘSTOTLIWOŚCI ---
+# OBLICZANIE CZĘSTOTLIWOŚCI 
 disease_counts = df_symptoms['Disease'].value_counts().to_dict()
 
 melted_df = df_symptoms.melt(id_vars=['Disease'], value_name='Symptom').dropna(subset=['Symptom'])
@@ -50,7 +50,7 @@ freq_df['czestotliwosc'] = freq_df.apply(
     if row['Disease'] in disease_counts else 0, axis=1
 )
 
-# --- KROK 4: TWORZENIE TABELI ŁĄCZĄCEJ ---
+# TWORZENIE TABELI ŁĄCZĄCEJ 
 mapping = freq_df.merge(diseases_db, left_on='Disease', right_on='nazwa_choroby')
 mapping = mapping.merge(objawy_df, left_on='Symptom', right_on='nazwa_objawu')
 

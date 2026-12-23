@@ -17,7 +17,7 @@ df_meds = pd.read_csv(csv_path)
 csv_path = os.path.abspath(os.path.join(current_dir, '..', '..', 'dane', 'description.csv'))
 df_desc = pd.read_csv(csv_path) 
 
-# Czyszczenie leków (tak jak wcześniej)
+# Czyszczenie leków 
 df_meds['Medication'] = df_meds['Medication'].str.replace(r"[\[\]']", "", regex=True).str.split(", ")
 
 # --- KROK A: Tabela leków (Słownik) ---
@@ -26,12 +26,10 @@ meds_df = pd.DataFrame({'nazwa_leku': all_meds}).reset_index().rename(columns={'
 meds_df['id'] += 1
 meds_df.to_sql('leki', engine, if_exists='append', index=False)
 
-# --- KROK B: Tabela chorób Z OPISAMI ---
 # 1. Wyciągamy unikalne nazwy chorób
 unique_diseases = pd.DataFrame({'nazwa_choroby': df_meds['Disease'].unique()})
 
 # 2. Łączymy nazwy chorób z ich opisami z drugiego pliku
-# left_on='nazwa_choroby', right_on='Disease' (dostosuj nazwy kolumn jeśli są inne)
 diseases_with_desc = unique_diseases.merge(df_desc, left_on='nazwa_choroby', right_on='Disease', how='left')
 
 # 3. Czyścimy i dodajemy ID
@@ -42,7 +40,6 @@ diseases_df['id'] += 1
 # Wysyłamy tabelę z kolumną 'opis' do Postgresa
 diseases_df.to_sql('choroby', engine, if_exists='append', index=False)
 
-# --- KROK C: Tabela łącząca choroba_lek ---
 exploded_df = df_meds.explode('Medication')
 
 # Łączymy z ID chorób i ID leków (używając nowej tabeli diseases_df)

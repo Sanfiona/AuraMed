@@ -34,8 +34,6 @@ df_wagi = pd.read_sql("SELECT id, waga FROM objawy", engine)
 wagi_dict = dict(zip(df_wagi['id'], df_wagi['waga']))
 
 print("[INFO] Pobieranie częstotliwości występowania objawów...")
-# UWAGA: Jeśli Twoja tabela łącząca chorobę z objawem (ta z kolumną czestotliwosc) 
-# nazywa się inaczej niż 'choroba_objawy', zmień jej nazwę poniżej:
 query_czest = "SELECT choroba_id, objaw_id, czestotliwosc FROM choroba_objawy"
 df_czestotliwosci = pd.read_sql(query_czest, engine)
 
