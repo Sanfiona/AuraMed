@@ -10,6 +10,8 @@ Aplikacja jest wdrożona na serwerze VPS i zabezpieczona szyfrowaniem HTTPS (Let
 - **Login:** `recenzent`
 - **Hasło:** `AuraMed2026!`
 
+**Uwaga:** W przypadku korzystania z restrykcyjnej sieci uczelnianej, która blokuje dostęp do adresów VPS oraz domeny `nip.io`, zaleca się otwarcie aplikacji z sieci domowej lub komórkowej.
+
 ---
 
 ## Struktura projektu
